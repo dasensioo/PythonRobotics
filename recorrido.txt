@@ -1,0 +1,62 @@
+Nivel 1: Calentamiento visual (Tu terreno de Mecatrónica)
+Empieza por aquí para ver cómo están estructurados los scripts sin matemáticas raras.
+
+ArmNavigation\two_joint_arm_to_point_control\two_joint_arm_to_point_control.py
+Qué hace: Un brazo robótico de 2 articulaciones que persigue el punto donde hagas clic con el ratón.
+Por qué empezar aquí: Es cinemática pura, el código es cortísimo y es interactivo. Te sirve para familiarizarte con el estilo del repositorio.
+
+PathPlanning\Dijkstra\dijkstra.py y luego PathPlanning\AStar\a_star.py
+Qué hacen: Buscan el camino más corto en un mapa de cuadrícula esquivando paredes.
+Experimento: Ejecuta primero Dijkstra y luego A*. Verás visualmente cómo Dijkstra explora "a ciegas" en todas direcciones, mientras que A* va directo hacia la meta gracias a la heurística.
+
+
+
+
+Nivel 2: Control y seguimiento de trayectorias (Control clásico)
+Aquí conectas tu base de control de Mondragon con robots móviles (AMRs como los de MiR en Odense).
+
+PathTracking\pure_pursuit\pure_pursuit.py
+Qué hace: Un robot móvil sigue una curva usando el algoritmo Pure Pursuit (literalmente, perseguir un punto "zanahoria" situado a cierta distancia por delante en la ruta).
+Experimento: Cambia arriba del todo la variable Lfc (look-ahead distance). Si la haces muy pequeña, el robot oscila; si la haces muy grande, recorta demasiado las curvas.
+
+PathTracking\stanley_controller\stanley_controller.py
+Qué hace: Un controlador geométrico más avanzado (el que ganó el reto de coches autónomos de DARPA) que corrige a la vez el error de posición y el error de ángulo.
+
+
+
+
+Nivel 3: Planificación moderna (La base de MoveIt 2 y Nav2)
+En el máster dejarás atrás las cuadrículas simples y trabajarás con algoritmos de muestreo aleatorio.
+
+PathPlanning\RRT\rrt.py
+Qué hace: Lanza ramas aleatorias como si fueran raíces de un árbol hasta conectar el inicio con la meta.
+Por qué importa: Es la base de los planificadores de brazos robóticos (como MoveIt 2 en ROS 2).
+
+PathPlanning\RRTStar\rrt_star.py
+Qué hace: La versión mejorada de RRT que va "reordenando" las ramas para que el camino sea cada vez más corto y suave.
+
+
+
+Nivel 4: Robótica Probabilística (El salto real hacia la SDU)
+Aquí es donde empieza el nivel de máster: sensores con ruido e incertidumbre.
+
+Localization\extended_kalman_filter\extended_kalman_filter.py
+Qué hace: Estima dónde está el robot fusionando la odometría (que deriva con el tiempo) con un GPS ruidoso. Verás una elipse roja alrededor del robot que representa su incertidumbre.
+Experimento: Sube el ruido del sensor en las matrices Q o R al principio del archivo y mira cómo la elipse de incertidumbre se hace gigante o el filtro pierde el rastro.
+
+Localization\particle_filter\particle_filter.py
+Qué hace: Lanza cientos de "clones" virtuales del robot (puntos rojos) y va eliminando los que no coinciden con lo que miden los sensores. Es súper visual para entender la localización de robots móviles.
+
+
+
+Nivel 5: El jefe final (SLAM)
+SLAM\EKFSLAM\ekf_slam.py
+Qué hace: Junta todo lo anterior. El robot no sabe dónde está ni tiene mapa; tiene que ir descubriendo balizas (cruces negras) y corrigiendo su propia posición a la vez. Si entiendes el flujo de este archivo, llegarás a Odense con medio camino hecho.
+Regla de oro para aprender de verdad con cada archivo:
+No intentes entender cada línea la primera vez. Sigue siempre este orden:
+
+Ejecuta el script y mira la animación.
+
+Busca las constantes arriba del todo (velocidades, ruidos, obstáculos), cambia una y vuelve a ejecutar para ver qué se rompe.
+
+Solo entonces, baja al bucle while y lee qué funciones llama en cada paso.

@@ -23,7 +23,8 @@ Kp = 15
 dt = 0.01
 
 # Link lengths
-l1 = l2 = 1
+l1 = 1
+l2 = 1
 
 # Set initial goal position to the initial end-effector position
 x = 2
@@ -50,7 +51,7 @@ def two_joint_arm(GOAL_TH=0.0, theta1=0.0, theta2=0.0):
             if np.hypot(x, y) > (l1 + l2):
                 theta2_goal = 0
             else:
-                theta2_goal = np.arccos(
+                theta2_goal = -np.arccos(
                     (x**2 + y**2 - l1**2 - l2**2) / (2 * l1 * l2))
             tmp = math.atan2(l2 * np.sin(theta2_goal),
                                 (l1 + l2 * np.cos(theta2_goal)))
@@ -141,5 +142,5 @@ def main():  # pragma: no cover
 
 
 if __name__ == "__main__":
-    # animation()
+    #animation()
     main()
