@@ -16,7 +16,7 @@ from utils.angle import angle_mod
 # Simulation parameters
 Kp = 2
 dt = 0.1
-N_LINKS = 10
+N_LINKS = 3
 N_ITERATIONS = 10000
 
 # States
