@@ -38,9 +38,11 @@ class NLinkArm(object):
 
     def update_points(self):
         for i in range(1, self.n_links + 1):
+            #x0=x1+l0*cos(q0)
             self.points[i][0] = self.points[i - 1][0] + \
                 self.link_lengths[i - 1] * \
                 np.cos(np.sum(self.joint_angles[:i]))
+            #y0=y1+l0*sin(q0+q1)
             self.points[i][1] = self.points[i - 1][1] + \
                 self.link_lengths[i - 1] * \
                 np.sin(np.sum(self.joint_angles[:i]))
